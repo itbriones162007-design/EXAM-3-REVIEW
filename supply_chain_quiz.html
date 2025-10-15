@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supply Chain Management Quiz</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    h1 { text-align: center; }
+    .quiz-container { background: white; padding: 20px; border-radius: 10px; max-width: 900px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.2);}
+    .question { margin-bottom: 15px; font-weight: bold; }
+    .answers { margin-bottom: 20px; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+<h1>Supply Chain Management Quiz</h1>
+<div id="quiz"></div>
+<button id="submit">Submit</button>
+<div id="result"></div>
+</div>
+
+<script>
+const quizData = [
+    { question: "Which of the following is NOT a type of demand fluctuation?", options: ["Random", "Seasonal", "Linear", "Trend"], answer: "Linear" },
+    { question: "True or False: Demand management aligns resources to strategic goals.", options: ["True", "False"], answer: "True" },
+    { question: "Economic Order Quantity (EOQ) is designed to:", options: ["Minimize total inventory costs", "Maximize inventory holding", "Ignore lead time", "Reduce service level"], answer: "Minimize total inventory costs" },
+    { question: "Which of these is a qualitative forecasting method?", options: ["Delphi Method", "Simple Moving Average", "Exponential Smoothing", "Weighted Moving Average"], answer: "Delphi Method" },
+    { question: "Vendor Managed Inventory (VMI) primarily:", options: ["Manages customer inventories in real time", "Reduces supplier efficiency", "Increases stockouts intentionally", "Eliminates EOQ"], answer: "Manages customer inventories in real time" },
+    { question: "Which of these is a customer service element?", options: ["Time", "Convenience", "Dependability", "All of the above"], answer: "All of the above" },
+    { question: "Activity-Based Costing assigns costs based on:", options: ["Activities", "Random allocation", "Sales revenue only", "Inventory levels only"], answer: "Activities" },
+    { question: "True or False: Safety stock compensates for demand uncertainty and lead times.", options: ["True", "False"], answer: "True" },
+    { question: "Which of the following is NOT a goal of effective demand management?", options: ["Unifying channel members", "Satisfying customers", "Increasing stockouts", "Sharing knowledge with supply chain members"], answer: "Increasing stockouts" },
+    { question: "Independent demand is:", options: ["Demand for a finished product", "Demand for raw materials only", "Demand that depends on another item", "Random demand only"], answer: "Demand for a finished product" },
+    { question: "Which forecasting technique uses past data with more weight on recent periods?", options: ["Weighted Moving Average", "Simple Moving Average", "Exponential Smoothing", "Regression"], answer: "Weighted Moving Average" },
+    { question: "True or False: CPFR and forecasting are exactly the same process.", options: ["True", "False"], answer: "False" },
+    { question: "Sales & Operations Planning (S&OP) primarily helps:", options: ["Develop internal consensus forecasts", "Reduce inventory to zero", "Eliminate safety stock", "Ignore marketing input"], answer: "Develop internal consensus forecasts" },
+    { question: "Which of these is a method to influence how a customer places orders?", options: ["CRM", "JIT", "EOQ", "ABC Analysis"], answer: "CRM" },
+    { question: "True or False: Customer service failure always results in financial losses.", options: ["True", "False"], answer: "False" },
+    { question: "Which metric measures the percentage of orders filled completely?", options: ["Order fill rate", "Item fill rate", "Line fill rate", "Perfect order rate"], answer: "Order fill rate" },
+    { question: "The OTC (Order-to-Cash) cycle is part of:", options: ["Order management execution", "Forecasting", "Inventory classification", "JIT implementation"], answer: "Order management execution" },
+    { question: "Which of the following is NOT an inventory type?", options: ["Cycle Stock", "Safety Stock", "Seasonal Stock", "Random Stock"], answer: "Random Stock" },
+    { question: "True or False: JIT requires high quality and small frequent replenishments.", options: ["True", "False"], answer: "True" },
+    { question: "MRP systems primarily help:", options: ["Coordinate materials ordering", "Eliminate all safety stock", "Ignore production schedules", "Reduce quality standards"], answer: "Coordinate materials ordering" },
+    { question: "MRP2 differs from MRP because it also:", options: ["Integrates financial planning", "Eliminates inventory costs", "Ignores logistics", "Only tracks finished goods"], answer: "Integrates financial planning" },
+    { question: "DRP focuses on:", options: ["Outbound shipments", "Inbound shipments only", "Forecasting error", "Cycle stock only"], answer: "Outbound shipments" },
+    { question: "Which of the following is a principal advantage of VMI?", options: ["More time to react to sudden demand swings", "Pushing excess inventory intentionally", "Eliminates safety stock", "Reduces supplier knowledge"], answer: "More time to react to sudden demand swings" },
+    { question: "Inventory carrying costs include:", options: ["Capital cost, storage cost, service cost, risk cost", "Only product cost", "Only transportation cost", "Setup cost only"], answer: "Capital cost, storage cost, service cost, risk cost" },
+    { question: "True or False: Pull inventory approaches rely on customer orders.", options: ["True", "False"], answer: "True" },
+    { question: "ABC analysis classifies items based on:", options: ["Value and risk", "Lead time only", "Safety stock only", "Cycle stock only"], answer: "Value and risk" },
+    { question: "Quadrant model critical items are:", options: ["High value and high risk", "Low value and low risk", "Medium value only", "Random items"], answer: "High value and high risk" },
+    { question: "Which of these is NOT a fundamental question of inventory management?", options: ["How much to order", "When to order", "Where to hold inventory", "How to advertise products"], answer: "How to advertise products" },
+    { question: "Just-in-Time (JIT) aims to:", options: ["Deliver exact amounts at precise times", "Maximize inventory", "Ignore lead time", "Produce excess stock"], answer: "Deliver exact amounts at precise times" },
+    { question: "Which of the following is NOT a demand forecasting method?", options: ["Market Research", "Delphi Method", "ABC Analysis", "Executive Judgement"], answer: "ABC Analysis" },
+    { question: "Service recovery in logistics requires:", options: ["Plans to fix mistakes", "Ignoring errors", "Eliminating communication", "Maximizing stockouts"], answer: "Plans to fix mistakes" },
+    { question: "Conflicting goals of functional areas occur between:", options: ["Marketing, Manufacturing, Finance", "Marketing only", "Finance only", "Manufacturing only"], answer: "Marketing, Manufacturing, Finance" },
+    { question: "True or False: Inventory is both an asset and a variable expense impacting COGS.", options: ["True", "False"], answer: "True" },
+    { question: "Weighted Moving Average differs from Simple Moving Average by:", options: ["Giving more weight to recent periods", "Ignoring past periods", "Using exponential smoothing", "Only considering trend"], answer: "Giving more weight to recent periods" }
+];
+
+// Generate Quiz
+const quizContainer = document.getElementById('quiz');
+quizData.forEach((q, i) => {
+    const qDiv = document.createElement('div');
+    qDiv.classList.add('question-block');
+    qDiv.innerHTML = `<div class="question">${i + 1}. ${q.question}</div>`;
+    const ansDiv = document.createElement('div');
+    ansDiv.classList.add('answers');
+    q.options.forEach(opt => {
+        ansDiv.innerHTML += `
+        <label>
+            <input type="radio" name="question${i}" value="${opt}"> ${opt}
+        </label><br>`;
+    });
+    qDiv.appendChild(ansDiv);
+    quizContainer.appendChild(qDiv);
+});
+
+// Submit
+document.getElementById('submit').addEventListener('click', () => {
+    let score = 0;
+    quizData.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="question${i}"]:checked`);
+        if(selected && selected.value === q.answer){
+            score++;
+        }
+    });
+    document.getElementById('result').innerHTML = `<h2>You scored ${score} out of ${quizData.length}</h2>`;
+});
+</script>
+</body>
+</html>
